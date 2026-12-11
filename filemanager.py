@@ -209,7 +209,7 @@ def connector():
     elif mode == 'delete':
         resp = delete_file()
     elif mode == 'download':
-        if request.is_xhr:
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
             # This is really stupid - I don't get why it does this!
             resp = get_file()
         else:
